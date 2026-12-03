@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Формулы SEIRD/SIR/SEIR модели</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f0f2f5;
+        }
+        h1 {
+            color: #1a3e6f;
+            border-bottom: 3px solid #1a3e6f;
+            padding-bottom: 10px;
+        }
+        .formula-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+        .formula-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #1a3e6f;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 4px solid #1a3e6f;
+        }
+        math {
+            font-size: 1.1em;
+        }
+        .instruction {
+            background: #e8f4fd;
+            border-left: 4px solid #2196f3;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .instruction code {
+            background: #fff;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+        hr {
+            margin: 30px 0;
+            border: none;
+            border-top: 1px solid #ccc;
+        }
+        .note {
+            background: #fff3cd;
+            border: 1px solid #ffecb5;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>📐 Системы дифференциальных уравнений эпидемиологических моделей</h1>
+
+<div class="instruction">
+    <strong>📌 Как скопировать формулу в Word:</strong><br>
+    1. Наведите курсор на формулу.<br>
+    2. Выделите её мышкой (или кликните внутри и нажмите <code>Ctrl+A</code> для выделения всей формулы).<br>
+    3. Нажмите <code>Ctrl+C</code> (копировать).<br>
+    4. В Word нажмите <code>Ctrl+V</code> (вставить).<br>
+    <strong>✅ Word автоматически преобразует MathML в редактируемую формулу.</strong>
+</div>
+
+<!-- ============================================== -->
+<!-- 1. SIR МОДЕЛЬ -->
+<!-- ============================================== -->
+<div class="formula-card">
+    <div class="formula-title">📌 1. Классическая SIR-модель</div>
+    <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+        <mrow>
+            <mo fence="true" form="prefix">{</mo>
+            <mtable columnalign="left" rowspacing="6pt">
+                <mtr>
+                    <mtd>
+                        <mfrac>
+                            <mrow><mi>d</mi><mi>S</mi></mrow>
+                            <mrow><mi>d</mi><mi>t</mi></mrow>
+                        </mfrac>
+                        <mo>=</mo>
+                        <mo>-</mo>
+                        <mfrac>
+                            <mrow><mi>β</mi><mi>S</mi><mi>I</mi></mrow>
+                            <mi>N</mi>
+                        </mfrac>
+                    </mtd>
+                </mtr>
+                <mtr>
+                    <mtd>
+                        <mfrac>
+                            <mrow><mi>d</mi><mi>I</mi></mrow>
+                            <mrow><mi>d</mi><mi>t</mi></mrow>
+                        </mfrac>
+                        <mo>=</mo>
+                        <mfrac>
+                            <mrow><mi>β</mi><mi>S</mi><mi>I</mi></mrow>
+                            <mi>N</mi>
+                        </mfrac>
+                        <mo>-</mo>
+                        <mi>γ</mi><mi>I</mi>
+                    </mtd>
+                </mtr>
+                <mtr>
+                    <mtd>
+                        <mfrac>
+                            <mrow><mi>d</mi><mi>R</mi></mrow>
+                            <mrow><mi>d</mi><mi>t</mi></mrow>
+                        </mfrac>
+                        <mo>=</mo>
+                        <mi>γ</mi><mi>I</mi>
+                    </mtd>
+                </mtr>
+            </mtable>
+        </mrow>
+    </math>
+</div>
+
+<!-- ============================================== -->
+<!-- 2. SEIR МОДЕЛЬ -->
+<!-- ============================================== -->
+<div class="formula-card">
+    <div class="formula-title">📌 2. Классическая SEIR-модель</div>
+    <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+        <mrow>
+            <mo fence="true" form="prefix">{</mo>
+            <mtable columnalign="left" rowspacing="6pt">
+                <mtr>
+                    <mtd>
+                        <mfrac>
+                            <mrow><mi>d</mi><mi>S</mi></mrow>
+                            <mrow><mi>d</mi><mi>t</mi></mrow>
+                        </mfrac>
+                        <mo>=</mo>
+                        <mo>-</mo>
+                        <mfrac>
+                            <mrow><mi>β</mi><mi>S</mi><mi>I</mi></mrow>
+                            <mi>N</mi>
+                        </mfrac>
+                    </mtd>
+                </mtr>
+                <mtr>
+                    <mtd>
+                        <mfrac>
+                            <mrow><mi>d</mi><mi>E</mi></mrow>
+                            <mrow><mi>d</mi><mi>t</mi></mrow>
+                        </mfrac>
+                        <mo>=</mo>
+                        <mfrac>
+                            <mrow><mi>β</mi><mi>S</mi><mi>I</mi></mrow>
+                            <mi>N</mi>
+                        </mfrac>
+                        <mo>-</mo>
+                        <mi>σ</mi><mi>E</mi>
+                    </mtd>
+                </mtr>
+                <mtr>
+                    <mtd>
+                        <mfrac>
+                            <mrow><mi>d</mi><mi>I</mi></mrow>
+                            <mrow><mi>d</mi><mi>t</mi></mrow>
+                        </mfrac>
+                        <mo>=</mo>
+                        <mi>σ</mi><mi>E</mi>
+                        <mo>-</mo>
+                        <mi>γ</mi><mi>I</mi>
+                    </mtd>
+                </mtr>
+                <mtr>
+                    <mtd>
+                        <mfrac>
+                            <mrow><mi>d</mi><mi>R</mi></mrow>
+                            <mrow><mi>d</mi><mi>t</mi></mrow>
+                        </mfrac>
+                        <mo>=</mo>
+                        <mi>γ</mi><mi>I</mi>
+                    </mtd>
+                </mtr>
+            </mtable>
+        </mrow>
+    </math>
+</div>
+
+<!-- ============================================== -->
+<!-- 3. SEIRD (ПОЛНАЯ, заражение от E и I) -->
+<!-- ============================================== -->
+<div class="formula-card">
+    <div class="formula-title">📌 3. Полная SEIRD-модель (заражение от E и I)</div>
+    <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+        <mrow>
+            <mo fence="true" form="prefix">{</mo>
+            <mtable columnalign="left" rowspacing="6pt">
+                <mtr>
+                    <mtd>
+                        <mfrac>
+                            <mrow><mi>d</mi><mi>S</mi></mrow>
+                            <mrow><mi>d</mi><mi>t</mi></mrow>
+                        </mfrac>
+                        <mo>=</mo>
+                        <mo>-</mo>
+                        <mfrac>
+                            <mrow><msub><mi>β</mi><mn>1</mn></msub><mi>S</mi><mi>E</mi></mrow>
+                            <mi>N</mi>
+                        </mfrac>
+                        <mo>-</mo>
+                        <mfrac>
+                            <mrow><msub><mi>β</mi><mn>2</mn></msub><mi>S</mi><mi>I</mi></mrow>
+                            <mi>N</mi>
+                        </mfrac>
+                    </mtd>
+                </mtr>
+                <mtr>
+                    <mtd>
+                        <mfrac>
+                            <mrow><mi>d</mi><mi>E</mi></mrow>
+                            <mrow><mi>d</mi><mi>t</mi></mrow>
+                        </mfrac>
+                        <mo>=</mo>
+                        <mfrac>
+                            <mrow><msub><mi>β</mi><mn>1</mn></msub><mi>S</mi><mi>E</mi></mrow>
+                            <mi>N</mi>
+                        </mfrac>
+                        <mo>+</mo>
+                        <mfrac>
+                            <mrow><msub><mi>β</mi><mn>2</mn></msub><mi>S</mi><mi>I</mi></mrow>
+                            <mi>N</mi>
+                        </mfrac>
+                        <mo>-</mo>
+                        <mi>δ</mi><mi>E</mi>
+                    </mtd>
+                </mtr>
+                <mtr>
+                    <mtd>
+                        <mfrac>
+                            <mrow><mi>d</mi><mi>I</mi></mrow>
+                            <mrow><mi>d</mi><mi>t</mi></mrow>
+                        </mfrac>
+                        <mo>=</mo>
+                        <mi>δ</mi><mi>E</mi>
+                        <mo>-</mo>
+                        <mo stretchy="false">(</mo><mi>γ</mi><mo>+</mo><mi>λ</mi><mo stretchy="false">)</mo><mi>I</mi>
+                    </mtd>
+                </mtr>
+                <mtr>
+                    <mtd>
+                        <mfrac>
+                            <mrow><mi>d</mi><mi>R</mi></mrow>
+                            <mrow><mi>d</mi><mi>t</mi></mrow>
+                        </mfrac>
+                        <mo>=</mo>
+                        <mi>γ</mi><mi>I</mi>
+                    </mtd>
+                </mtr>
+                <mtr>
+                    <mtd>
+                        <mfrac>
+                            <mrow><mi>d</mi><mi>D</mi></mrow>
+                            <mrow><mi>d</mi><mi>t</mi></mrow>
+                        </mfrac>
+                        <mo>=</mo>
+                        <mi>λ</mi><mi>I</mi>
+                    </mtd>
+                </mtr>
+            </mtable>
+        </mrow>
+    </math>
+</div>
+
+<!-- ============================================== -->
+<!-- 4. SEIRD С НАЧАЛЬНЫМИ УСЛОВИЯМИ -->
+<!-- ============================================== -->
+<div class="formula-card">
+    <div class="formula-title">📌 4. SEIRD-модель с начальными условиями</div>
+    <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+        <mrow>
+            <mo fence="true" form="prefix">{</mo>
+            <mtable columnalign="left" rowspacing="6pt">
+                <mtr>
+                    <mtd>
+                        <mfrac>
+                            <mrow><mi>d</mi><mi>S</mi></mrow>
+                            <mrow><mi>d</mi><mi>t</mi></mrow>
+                        </mfrac>
+                        <mo>=</mo>
+                        <mo>-</mo>
+                        <mfrac>
+                            <mrow><msub><mi>β</mi><mn>1</mn></msub><mi>S</mi><mi>E</mi></mrow>
+                            <mi>N</mi>
+                        </mfrac>
+                        <mo>-</mo>
+                        <mfrac>
+                            <mrow><msub><mi>β</mi><mn>2</mn></msub><mi>S</mi><mi>I</mi></mrow>
+                            <mi>N</mi>
+                        </mfrac>
+                    </mtd>
+                </mtr>
+                <mtr>
+                    <mtd>
+                        <mfrac>
+                            <mrow><mi>d</mi><mi>E</mi></mrow>
+                            <mrow><mi>d</mi><mi>t</mi></mrow>
+                        </mfrac>
+                        <mo>=</mo>
+                        <mfrac>
+                            <mrow><msub><mi>β</mi><mn>1</mn></msub><mi>S</mi><mi>E</mi></mrow>
+                            <mi>N</mi>
+                        </mfrac>
+                        <mo>+</mo>
+                        <mfrac>
+                            <mrow><msub><mi>β</mi><mn>2</mn></msub><mi>S</mi><mi>I</mi></mrow>
+                            <mi>N</mi>
+                        </mfrac>
+                        <mo>-</mo>
+                        <mi>δ</mi><mi>E</mi>
+                    </mtd>
+                </mtr>
+                <mtr>
+                    <mtd>
+                        <mfrac>
+                            <mrow><mi>d</mi><mi>I</mi></mrow>
+                            <mrow><mi>d</mi><mi>t</mi></mrow>
+                        </mfrac>
+                        <mo>=</mo>
+                        <mi>δ</mi><mi>E</mi>
+                        <mo>-</mo>
+                        <mo stretchy="false">(</mo><mi>γ</mi><mo>+</mo><mi>λ</mi><mo stretchy="false">)</mo><mi>I</mi>
+                    </mtd>
+                </mtr>
+                <mtr>
+                    <mtd>
+                        <mfrac>
+                            <mrow><mi>d</mi><mi>R</mi></mrow>
+                            <mrow><mi>d</mi><mi>t</mi></mrow>
+                        </mfrac>
+                        <mo>=</mo>
+                        <mi>γ</mi><mi>I</mi>
+                    </mtd>
+                </mtr>
+                <mtr>
+                    <mtd>
+                        <mfrac>
+                            <mrow><mi>d</mi><mi>D</mi></mrow>
+                            <mrow><mi>d</mi><mi>t</mi></mrow>
+                        </mfrac>
+                        <mo>=</mo>
+                        <mi>λ</mi><mi>I</mi>
+                    </mtd>
+                </mtr>
+            </mtable>
+        </mrow>
+    </math>
+    <div style="margin-top: 20px;"></div>
+    <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+        <mrow>
+            <mi>S</mi><mo stretchy="false">(</mo><msub><mi>t</mi><mn>0</mn></msub><mo stretchy="false">)</mo>
+            <mo>=</mo>
+            <mi>N</mi><mo>-</mo><msub><mi>E</mi><mn>0</mn></msub><mo>-</mo><msub><mi>I</mi><mn>0</mn></msub><mo>-</mo><msub><mi>R</mi><mn>0</mn></msub><mo>-</mo><msub><mi>D</mi><mn>0</mn></msub>
+            <mo>,</mo>
+            <mspace width="1em"/>
+            <mi>E</mi><mo stretchy="false">(</mo><msub><mi>t</mi><mn>0</mn></msub><mo stretchy="false">)</mo>
+            <mo>=</mo>
+            <msub><mi>E</mi><mn>0</mn></msub>
+            <mo>,</mo>
+            <mspace width="1em"/>
+            <mi>I</mi><mo stretchy="false">(</mo><msub><mi>t</mi><mn>0</mn></msub><mo stretchy="false">)</mo>
+            <mo>=</mo>
+            <msub><mi>I</mi><mn>0</mn></msub>
+            <mo>,</mo>
+            <mspace width="1em"/>
+            <mi>R</mi><mo stretchy="false">(</mo><msub><mi>t</mi><mn>0</mn></msub><mo stretchy="false">)</mo>
+            <mo>=</mo>
+            <msub><mi>R</mi><mn>0</mn></msub>
+            <mo>,</mo>
+            <mspace width="1em"/>
+            <mi>D</mi><mo stretchy="false">(</mo><msub><mi>t</mi><mn>0</mn></msub><mo stretchy="false">)</mo>
+            <mo>=</mo>
+            <msub><mi>D</mi><mn>0</mn></msub>
+        </mrow>
+    </math>
+</div>
+
+<!-- ============================================== -->
+<!-- 5. УПРОЩЁННАЯ SEIRD (только от I) -->
+<!-- ============================================== -->
+<div class="formula-card">
+    <div class="formula-title">📌 5. Упрощённая SEIRD-модель (заражение только от I, β₁ = 0)</div>
+    <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+        <mrow>
+            <mo fence="true" form="prefix">{</mo>
+            <mtable columnalign="left" rowspacing="6pt">
+                <mtr>
+                    <mtd>
+                        <mfrac>
+                            <mrow><mi>d</mi><mi>S</mi></mrow>
+                            <mrow><mi>d</mi><mi>t</mi></mrow>
+                        </mfrac>
+                        <mo>=</mo>
+                        <mo>-</mo>
+                        <mfrac>
+                            <mrow><mi>β</mi><mi>S</mi><mi>I</mi></mrow>
+                            <mi>N</mi>
+                        </mfrac>
+                    </mtd>
+                </mtr>
+                <mtr>
+                    <mtd>
+                        <mfrac>
+                            <mrow><mi>d</mi><mi>E</mi></mrow>
+                            <mrow><mi>d</mi><mi>t</mi></mrow>
+                        </mfrac>
+                        <mo>=</mo>
+                        <mfrac>
+                            <mrow><mi>β</mi><mi>S</mi><mi>I</mi></mrow>
+                            <mi>N</mi>
+                        </mfrac>
+                        <mo>-</mo>
+                        <mi>δ</mi><mi>E</mi>
+                    </mtd>
+                </mtr>
+                <mtr>
+                    <mtd>
+                        <mfrac>
+                            <mrow><mi>d</mi><mi>I</mi></mrow>
+                            <mrow><mi>d</mi><mi>t</mi></mrow>
+                        </mfrac>
+                        <mo>=</mo>
+                        <mi>δ</mi><mi>E</mi>
+                        <mo>-</mo>
+                        <mo stretchy="false">(</mo><mi>γ</mi><mo>+</mo><mi>λ</mi><mo stretchy="false">)</mo><mi>I</mi>
+                    </mtd>
+                </mtr>
+                <mtr>
+                    <mtd>
+                        <mfrac>
+                            <mrow><mi>d</mi><mi>R</mi></mrow>
+                            <mrow><mi>d</mi><mi>t</mi></mrow>
+                        </mfrac>
+                        <mo>=</mo>
+                        <mi>γ</mi><mi>I</mi>
+                    </mtd>
+                </mtr>
+                <mtr>
+                    <mtd>
+                        <mfrac>
+                            <mrow><mi>d</mi><mi>D</mi></mrow>
+                            <mrow><mi>d</mi><mi>t</mi></mrow>
+                        </mfrac>
+                        <mo>=</mo>
+                        <mi>λ</mi><mi>I</mi>
+                    </mtd>
+                </mtr>
+            </mtable>
+        </mrow>
+    </math>
+</div>
+
+<!-- ============================================== -->
+<!-- 6. БАЗОВОЕ РЕПРОДУКТИВНОЕ ЧИСЛО -->
+<!-- ============================================== -->
+<div class="formula-card">
+    <div class="formula-title">📌 6. Базовое репродуктивное число R₀</div>
+    <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+        <mrow>
+            <msub><mi>R</mi><mn>0</mn></msub>
+            <mo>=</mo>
+            <mfrac>
+                <mi>β</mi>
+                <mrow><mi>γ</mi><mo>+</mo><mi>λ</mi></mrow>
+            </mfrac>
+        </mrow>
+    </math>
+    <div style="margin-top: 10px;"></div>
+    <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+        <mrow>
+            <msub><mi>R</mi><mn>0</mn></msub>
+            <mo>&gt;</mo>
+            <mn>1</mn>
+            <mspace width="1em"/>
+            <mo stretchy="false">⟹</mo>
+            <mspace width="1em"/>
+            <mtext>эпидемия распространяется</mtext>
+        </mrow>
+    </math>
+    <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+        <mrow>
+            <msub><mi>R</mi><mn>0</mn></msub>
+            <mo>&lt;</mo>
+            <mn>1</mn>
+            <mspace width="1em"/>
+            <mo stretchy="false">⟹</mo>
+            <mspace width="1em"/>
+            <mtext>эпидемия затухает</mtext>
+        </mrow>
+    </math>
+</div>
+
+<!-- ============================================== -->
+<!-- 7. СРЕДНЕКВАДРАТИЧНАЯ ОШИБКА -->
+<!-- ============================================== -->
+<div class="formula-card">
+    <div class="formula-title">📌 7. Среднеквадратичная ошибка (MSE) — целевая функция для фиттинга</div>
+    <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+        <mrow>
+            <mi>MSE</mi>
+            <mo>=</mo>
+            <mfrac>
+                <mn>1</mn>
+                <mi>n</mi>
+            </mfrac>
+            <munderover>
+                <mo>∑</mo>
+                <mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow>
+                <mi>n</mi>
+            </munderover>
+            <msup>
+                <mrow>
+                    <mo stretchy="false">(</mo>
+                    <msub><mi>y</mi><mi>i</mi></msub>
+                    <mo>-</mo>
+                    <msub><mover><mi>y</mi><mo>^</mo></mover><mi>i</mi></msub>
+                    <mo stretchy="false">)</mo>
+                </mrow>
+                <mn>2</mn>
+            </msup>
+        </mrow>
+    </math>
+</div>
+
+<div class="note">
+    <strong>💡 Подсказка:</strong> Если формула не копируется целиком, попробуйте:<br>
+    • Кликнуть внутри формулы → <code>Ctrl+A</code> (выделить всё) → <code>Ctrl+C</code> → в Word <code>Ctrl+V</code>.<br>
+    • Если в Word формула вставляется как картинка, нажмите на неё правой кнопкой → <strong>Преобразовать в математический объект</strong> (в новых версиях Word).<br>
+    • Альтернатива: установите бесплатное расширение <strong>IguanaTeX</strong> для Word (позволяет вставлять LaTeX-формулы).
+</div>
+
+<p style="text-align: center; margin-top: 40px; color: #555;">
+    Отчёт по учебной практике — Андреева С.В. — SEIRD-моделирование с учётом новых штаммов
+</p>
+
+</body>
+</html>

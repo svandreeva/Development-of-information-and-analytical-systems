@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оформление заказа - Eco-Handmade</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8b7355;
+            --secondary: #6b8e23;
+            --accent: #a0522d;
+            --light: #f9f5f0;
+            --dark: #333;
+            --text: #555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: linear-gradient(135deg, #f9f5f0 0%, #e8dfd1 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Шапка */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(139, 115, 85, 0.1);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo h1 {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .back-link {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: var(--secondary);
+        }
+
+        /* Основной контент */
+        main {
+            padding: 40px 0 80px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            color: var(--text);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Сетка оформления заказа */
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 40px;
+        }
+
+        @media (max-width: 992px) {
+            .checkout-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Форма оформления заказа */
+        .checkout-form {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(139, 115, 85, 0.1);
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .form-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .form-section h2 {
+            font-size: 1.3rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-section h2 i {
+            color: var(--secondary);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #f9f9f9;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--secondary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(107, 142, 35, 0.1);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* Радио кнопки и чекбоксы */
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .radio-option,
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .radio-option input[type="radio"],
+        .checkbox-option input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--secondary);
+        }
+
+        .option-details {
+            flex: 1;
+        }
+
+        .option-title {
+            font-weight: 500;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .option-description {
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        /* Сводка заказа */
+        .order-summary {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(139, 115, 85, 0.1);
+            position: sticky;
+            top: 100px;
+        }
+
+        .summary-header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .summary-header h2 {
+            color: var(--accent);
+            font-size: 1.5rem;
+        }
+
+        .summary-items {
+            margin-bottom: 25px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-name {
+            flex: 1;
+            color: var(--dark);
+        }
+
+        .item-price {
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        .summary-total {
+            border-top: 2px solid var(--secondary);
+            padding-top: 20px;
+            margin-top: 20px;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .total-row.grand-total {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #eee;
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--secondary);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(139, 115, 85, 0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+        }
+
+        .btn-outline:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        /* Декоративные элементы */
+        .leaf-decoration {
+            position: fixed;
+            font-size: 2rem;
+            opacity: 0.1;
+            z-index: -1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .leaf-1 { top: 10%; left: 5%; animation-delay: 0s; }
+        .leaf-2 { top: 60%; right: 5%; animation-delay: 2s; }
+        .leaf-3 { bottom: 20%; left: 10%; animation-delay: 4s; }
+        .leaf-4 { top: 30%; right: 15%; animation-delay: 1s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        /* Уведомления */
+        .notification {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .notification.info {
+            background: rgba(107, 142, 35, 0.1);
+            border-left: 4px solid var(--secondary);
+        }
+
+        .notification.warning {
+            background: rgba(255, 193, 7, 0.1);
+            border-left: 4px solid #ffc107;
+        }
+
+        /* Стили для промокода */
+        .promo-code {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .promo-code input {
+            flex: 1;
+        }
+
+        .promo-code .btn {
+            width: auto;
+            padding: 12px 20px;
+        }
+
+        /* Стили для выбора даты доставки */
+        .delivery-date {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .date-option {
+            border: 2px solid #eee;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .date-option:hover {
+            border-color: var(--secondary);
+            background: rgba(107, 142, 35, 0.05);
+        }
+
+        .date-option.selected {
+            border-color: var(--secondary);
+            background: rgba(107, 142, 35, 0.1);
+        }
+
+        .date-day {
+            font-weight: bold;
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+        .date-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--dark);
+            margin: 5px 0;
+        }
+
+        .date-month {
+            color: var(--text);
+            font-size: 0.9rem;
+        }
+
+        /* Подвал */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            color: var(--light);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column a:hover {
+            color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #ccc;
+        }
+
+        /* Модальное окно успеха */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .modal-icon {
+            font-size: 4rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .modal-text {
+            color: var(--text);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .order-number {
+            display: inline-block;
+            background: var(--light);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            color: var(--accent);
+            margin: 15px 0;
+        }
+
+        /* Загрузка */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .loader {
+            width: 40px;
+            height: 40px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--secondary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .checkout-form,
+            .order-summary {
+                padding: 20px;
+            }
+            
+            .form-section h2 {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Декоративные элементы -->
+    <div class="leaf-decoration leaf-1">🍁</div>
+    <div class="leaf-decoration leaf-2">🍂</div>
+    <div class="leaf-decoration leaf-3">🌰</div>
+    <div class="leaf-decoration leaf-4">🍃</div>
+
+    <!-- Шапка -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span style="font-size: 2rem;">🌿</span>
+                    <h1>Eco-Handmade</h1>
+                </div>
+                <a href="index.html" class="back-link">
+                    <i class="fas fa-arrow-left"></i>
+                    Вернуться в магазин
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main>
+        <div class="container">
+            <div class="page-header">
+                <h1>Оформление заказа</h1>
+                <p>Заполните данные для доставки и выберите способ оплаты</p>
+            </div>
+
+            <div class="checkout-grid">
+                <!-- Левая часть: Форма -->
+                <div class="checkout-form">
+                    <!-- Контактная информация -->
+                    <div class="form-section">
+                        <h2><i class="fas fa-user"></i> Контактная информация</h2>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">Имя *</label>
+                                <input type="text" id="firstName" placeholder="Иван" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Фамилия *</label>
+                                <input type="text" id="lastName" placeholder="Иванов" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" placeholder="ivan@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Телефон *</label>
+                                <input type="tel" id="phone" placeholder="+7 (900) 123-45-67" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Адрес доставки -->
+                    <div class="form-section">
+                        <h2><i class="fas fa-map-marker-alt"></i> Адрес доставки</h2>
+                        
+                        <div class="form-group">
+                            <label for="country">Страна *</label>
+                            <select id="country" required>
+                                <option value="">Выберите страну</option>
+                                <option value="ru" selected>Россия</option>
+                                <option value="by">Беларусь</option>
+                                <option value="kz">Казахстан</option>
+                                <option value="other">Другая</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="city">Город *</label>
+                            <input type="text" id="city" placeholder="Москва" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="address">Адрес *</label>
+                            <input type="text" id="address" placeholder="ул. Новый Арбат, д. 15, кв. 42" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="postalCode">Индекс</label>
+                                <input type="text" id="postalCode" placeholder="119019">
+                            </div>
+                            <div class="form-group">
+                                <label for="apartment">Квартира/Офис</label>
+                                <input type="text" id="apartment" placeholder="42">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="deliveryComment">Комментарий к доставке</label>
+                            <textarea id="deliveryComment" placeholder="Например: позвонить за час до доставки, код домофона и т.д."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Способ доставки -->
+                    <div class="form-section">
+                        <h2><i class="fas fa-truck"></i> Способ доставки</h2>
+                        
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="delivery" value="courier" checked>
+                                <div class="option-details">
+                                    <div class="option-title">Курьерская доставка</div>
+                                    <div class="option-description">Доставка курьером до двери. Стоимость: 300₽</div>
+                                </div>
+                            </label>
+                            
+                            <label class="radio-option">
+                                <input type="radio" name="delivery" value="pickup">
+                                <div class="option-details">
+                                    <div class="option-title">Самовывоз из магазина</div>
+                                    <div class="option-description">Москва, ул. Новый Арбат, 15. Бесплатно</div>
+                                </div>
+                            </label>
+                            
+                            <label class="radio-option">
+                                <input type="radio" name="delivery" value="post">
+                                <div class="option-details">
+                                    <div class="option-title">Почта России</div>
+                                    <div class="option-description">Доставка в отделение почты. Стоимость: 200₽</div>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Дата доставки (показывается для курьерской доставки) -->
+                        <div class="form-group" id="deliveryDateSection">
+                            <label>Выберите дату доставки *</label>
+                            <div class="delivery-date" id="deliveryDates">
+                                <!-- Даты будут сгенерированы JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Способ оплаты -->
+                    <div class="form-section">
+                        <h2><i class="fas fa-credit-card"></i> Способ оплаты</h2>
+                        
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="payment" value="card-online" checked>
+                                <div class="option-details">
+                                    <div class="option-title">Оплата картой онлайн</div>
+                                    <div class="option-description">Безопасная оплата через ЮKassa</div>
+                                </div>
+                            </label>
+                            
+                            <label class="radio-option">
+                                <input type="radio" name="payment" value="card-upon-delivery">
+                                <div class="option-details">
+                                    <div class="option-title">Картой при получении</div>
+                                    <div class="option-description">Оплата картой курьеру или в магазине</div>
+                                </div>
+                            </label>
+                            
+                            <label class="radio-option">
+                                <input type="radio" name="payment" value="cash">
+                                <div class="option-details">
+                                    <div class="option-title">Наличными при получении</div>
+                                    <div class="option-description">Оплата наличными курьеру или в магазине</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Комментарий к заказу -->
+                    <div class="form-section">
+                        <h2><i class="fas fa-comment"></i> Комментарий к заказу</h2>
+                        <div class="form-group">
+                            <textarea id="orderComment" placeholder="Дополнительные пожелания к заказу..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Правая часть: Сводка заказа -->
+                <div class="order-summary">
+                    <div class="summary-header">
+                        <h2>Ваш заказ</h2>
+                    </div>
+                    
+                    <div class="summary-items" id="orderItems">
+                        <!-- Товары будут добавлены через JavaScript -->
+                    </div>
+                    
+                    <div class="summary-total">
+                        <div class="total-row">
+                            <span>Товары:</span>
+                            <span id="subtotal">0₽</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Доставка:</span>
+                            <span id="deliveryCost">0₽</span>
+                        </div>
+                        
+                        <div class="promo-section">
+                            <div class="promo-code">
+                                <input type="text" id="promoCode" placeholder="Промокод">
+                                <button class="btn" id="applyPromo">Применить</button>
+                            </div>
+                            <div id="promoMessage" style="display: none;"></div>
+                        </div>
+                        
+                        <div class="total-row grand-total">
+                            <span>Итого к оплате:</span>
+                            <span id="grandTotal">0₽</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="checkbox-option">
+                            <input type="checkbox" id="agreeTerms" required>
+                            <span>Я согласен с <a href="#" style="color: var(--secondary);">условиями обработки персональных данных</a> и <a href="#" style="color: var(--secondary);">правилами магазина</a> *</span>
+                        </label>
+                    </div>
+                    
+                    <div class="notification info">
+                        <i class="fas fa-info-circle"></i>
+                        <span>После оформления заказа с вами свяжется наш менеджер для подтверждения</span>
+                    </div>
+                    
+                    <button class="btn" id="placeOrderBtn">
+                        <i class="fas fa-lock"></i>
+                        Оформить заказ
+                    </button>
+                    
+                    <div class="loading" id="loading">
+                        <div class="loader"></div>
+                        <p>Оформляем ваш заказ...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Подвал -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Eco-Handmade</h3>
+                    <p>Интернет-магазин уникальных изделий ручной работы из натуральных материалов.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Категории</h3>
+                    <ul>
+                        <li><a href="#">Одежда</a></li>
+                        <li><a href="#">Аксессуары</a></li>
+                        <li><a href="#">Сумки</a></li>
+                        <li><a href="#">Интерьер</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Помощь</h3>
+                    <ul>
+                        <li><a href="#">Доставка и оплата</a></li>
+                        <li><a href="#">Возврат и обмен</a></li>
+                        <li><a href="#">Частые вопросы</a></li>
+                        <li><a href="#">Размеры</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li><a href="#">+7 (495) 123-45-67</a></li>
+                        <li><a href="#">info@eco-handmade.ru</a></li>
+                        <li><a href="#">г. Москва, ул. Новый Арбат, 15</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Eco-Handmade. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно успешного оформления -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-icon">✅</div>
+            <h2 class="modal-title">Заказ оформлен!</h2>
+            <p class="modal-text">
+                Ваш заказ успешно оформлен. В ближайшее время с вами свяжется наш менеджер для подтверждения заказа.
+            </p>
+            <div class="order-number" id="orderNumber">№ 000001</div>
+            <p class="modal-text">
+                Детали заказа отправлены на ваш email.
+            </p>
+            <div style="display: flex; gap: 15px; margin-top: 30px;">
+                <button class="btn btn-outline" onclick="closeModal()">
+                    Продолжить покупки
+                </button>
+                <button class="btn" onclick="viewOrder()">
+                    <i class="fas fa-eye"></i>
+                    Посмотреть заказ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Данные из корзины
+        let cartItems = JSON.parse(localStorage.getItem('cart')) || [];
+        let orderData = {
+            items: [],
+            subtotal: 0,
+            delivery: 300,
+            discount: 0,
+            total: 0,
+            promoApplied: false
+        };
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Загружаем товары из корзины
+            loadCartItems();
+            
+            // Инициализируем даты доставки
+            initDeliveryDates();
+            
+            // Обновляем стоимость доставки при изменении способа доставки
+            document.querySelectorAll('input[name="delivery"]').forEach(radio => {
+                radio.addEventListener('change', updateDeliveryCost);
+            });
+            
+            // Обработчики событий
+            document.getElementById('applyPromo').addEventListener('click', applyPromoCode);
+            document.getElementById('placeOrderBtn').addEventListener('click', placeOrder);
+            
+            // Показываем/скрываем выбор даты доставки
+            toggleDeliveryDateSection();
+            document.querySelectorAll('input[name="delivery"]').forEach(radio => {
+                radio.addEventListener('change', toggleDeliveryDateSection);
+            });
+            
+            // Генерация дат доставки
+            generateDeliveryDates();
+        });
+
+        // Загрузка товаров из корзины
+        function loadCartItems() {
+            const orderItemsContainer = document.getElementById('orderItems');
+            
+            if (cartItems.length === 0) {
+                orderItemsContainer.innerHTML = '<p style="text-align: center; color: var(--text);">Корзина пуста</p>';
+                updateOrderSummary();
+                return;
+            }
+            
+            orderItemsContainer.innerHTML = '';
+            orderData.items = [];
+            
+            cartItems.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                orderData.subtotal += itemTotal;
+                
+                orderData.items.push({
+                    id: item.id,
+                    name: item.name,
+                    price: item.price,
+                    quantity: item.quantity,
+                    total: itemTotal
+                });
+                
+                const itemElement = document.createElement('div');
+                itemElement.className = 'summary-item';
+                itemElement.innerHTML = `
+                    <div class="item-name">
+                        ${item.name} × ${item.quantity}
+                    </div>
+                    <div class="item-price">
+                        ${itemTotal}₽
+                    </div>
+                `;
+                orderItemsContainer.appendChild(itemElement);
+            });
+            
+            updateOrderSummary();
+        }
+
+        // Обновление сводки заказа
+        function updateOrderSummary() {
+            // Рассчитываем стоимость доставки
+            const deliveryMethod = document.querySelector('input[name="delivery"]:checked').value;
+            let deliveryCost = 0;
+            
+            switch(deliveryMethod) {
+                case 'courier':
+                    deliveryCost = 300;
+                    break;
+                case 'pickup':
+                    deliveryCost = 0;
+                    break;
+                case 'post':
+                    deliveryCost = 200;
+                    break;
+            }
+            
+            orderData.delivery = deliveryCost;
+            
+            // Рассчитываем итоговую сумму
+            const subtotal = orderData.subtotal;
+            const discount = orderData.discount;
+            const total = subtotal + deliveryCost - discount;
+            
+            // Обновляем отображение
+            document.getElementById('subtotal').textContent = `${subtotal}₽`;
+            document.getElementById('deliveryCost').textContent = `${deliveryCost}₽`;
+            document.getElementById('grandTotal').textContent = `${total}₽`;
+            
+            orderData.total = total;
+        }
+
+        // Обновление стоимости доставки
+        function updateDeliveryCost() {
+            updateOrderSummary();
+        }
+
+        // Показывать/скрывать выбор даты доставки
+        function toggleDeliveryDateSection() {
+            const deliveryMethod = document.querySelector('input[name="delivery"]:checked').value;
+            const dateSection = document.getElementById('deliveryDateSection');
+            
+            if (deliveryMethod === 'courier') {
+                dateSection.style.display = 'block';
+            } else {
+                dateSection.style.display = 'none';
+            }
+        }
+
+        // Генерация дат доставки
+        function generateDeliveryDates() {
+            const datesContainer = document.getElementById('deliveryDates');
+            datesContainer.innerHTML = '';
+            
+            const today = new Date();
+            const options = { weekday: 'short', day: 'numeric', month: 'long' };
+            
+            // Генерируем 5 дат начиная с завтрашнего дня
+            for (let i = 1; i <= 5; i++) {
+                const date = new Date(today);
+                date.setDate(today.getDate() + i);
+                
+                const dateElement = document.createElement('div');
+                dateElement.className = 'date-option';
+                dateElement.dataset.date = date.toISOString().split('T')[0];
+                
+                const dayName = date.toLocaleDateString('ru-RU', { weekday: 'short' });
+                const dayNumber = date.getDate();
+                const monthName = date.toLocaleDateString('ru-RU', { month: 'long' });
+                
+                dateElement.innerHTML = `
+                    <div class="date-day">${dayName}</div>
+                    <div class="date-number">${dayNumber}</div>
+                    <div class="date-month">${monthName}</div>
+                `;
+                
+                dateElement.addEventListener('click', function() {
+                    // Снимаем выделение со всех дат
+                    document.querySelectorAll('.date-option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // Выделяем выбранную дату
+                    this.classList.add('selected');
+                    
+                    // Сохраняем выбранную дату
+                    orderData.deliveryDate = this.dataset.date;
+                });
+                
+                datesContainer.appendChild(dateElement);
+            }
+            
+            // Выбираем первую дату по умолчанию
+            const firstDate = datesContainer.querySelector('.date-option');
+            if (firstDate) {
+                firstDate.classList.add('selected');
+                orderData.deliveryDate = firstDate.dataset.date;
+            }
+        }
+
+        // Применение промокода
+        function applyPromoCode() {
+            const promoCode = document.getElementById('promoCode').value.trim();
+            const promoMessage = document.getElementById('promoMessage');
+            
+            if (!promoCode) {
+                promoMessage.innerHTML = '<span style="color: red;">Введите промокод</span>';
+                promoMessage.style.display = 'block';
+                return;
+            }
+            
+            // Проверяем промокоды
+            let discount = 0;
+            let message = '';
+            let success = false;
+            
+            switch(promoCode.toUpperCase()) {
+                case 'WELCOME100':
+                    discount = Math.min(100, orderData.subtotal);
+                    message = 'Промокод применен! Скидка 100₽';
+                    success = true;
+                    break;
+                case 'ECO25':
+                    discount = Math.floor(orderData.subtotal * 0.25);
+                    message = 'Промокод применен! Скидка 25%';
+                    success = true;
+                    break;
+                case 'FIRSTORDER':
+                    discount = Math.floor(orderData.subtotal * 0.15);
+                    message = 'Промокод применен! Скидка 15% на первый заказ';
+                    success = true;
+                    break;
+                default:
+                    message = 'Промокод не найден или недействителен';
+                    success = false;
+            }
+            
+            if (success) {
+                orderData.discount = discount;
+                orderData.promoApplied = true;
+                promoMessage.innerHTML = `<span style="color: var(--secondary);">${message}</span>`;
+                updateOrderSummary();
+                
+                // Добавляем строку со скидкой
+                const totalContainer = document.querySelector('.summary-total');
+                const grandTotalRow = document.querySelector('.grand-total');
+                
+                let discountRow = document.getElementById('discountRow');
+                if (!discountRow) {
+                    discountRow = document.createElement('div');
+                    discountRow.className = 'total-row';
+                    discountRow.id = 'discountRow';
+                    discountRow.innerHTML = `<span>Скидка:</span> <span style="color: var(--secondary);">-${discount}₽</span>`;
+                    totalContainer.insertBefore(discountRow, grandTotalRow);
+                } else {
+                    discountRow.innerHTML = `<span>Скидка:</span> <span style="color: var(--secondary);">-${discount}₽</span>`;
+                }
+            } else {
+                promoMessage.innerHTML = `<span style="color: red;">${message}</span>`;
+            }
+            
+            promoMessage.style.display = 'block';
+        }
+
+        // Оформление заказа
+        function placeOrder() {
+            // Проверяем заполнение обязательных полей
+            if (!validateForm()) {
+                return;
+            }
+            
+            // Проверяем согласие с условиями
+            if (!document.getElementById('agreeTerms').checked) {
+                alert('Пожалуйста, согласитесь с условиями обработки персональных данных');
+                return;
+            }
+            
+            // Проверяем, что выбрана дата доставки для курьерской доставки
+            const deliveryMethod = document.querySelector('input[name="delivery"]:checked').value;
+            if (deliveryMethod === 'courier' && !orderData.deliveryDate) {
+                alert('Пожалуйста, выберите дату доставки');
+                return;
+            }
+            
+            // Собираем данные формы
+            const formData = {
+                contact: {
+                    firstName: document.getElementById('firstName').value,
+                    lastName: document.getElementById('lastName').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value
+                },
+                address: {
+                    country: document.getElementById('country').value,
+                    city: document.getElementById('city').value,
+                    address: document.getElementById('address').value,
+                    postalCode: document.getElementById('postalCode').value,
+                    apartment: document.getElementById('apartment').value,
+                    comment: document.getElementById('deliveryComment').value
+                },
+                delivery: {
+                    method: deliveryMethod,
+                    date: orderData.deliveryDate,
+                    cost: orderData.delivery
+                },
+                payment: {
+                    method: document.querySelector('input[name="payment"]:checked').value
+                },
+                comment: document.getElementById('orderComment').value,
+                order: orderData
+            };
+            
+            // Показываем индикатор загрузки
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('placeOrderBtn').style.display = 'none';
+            
+            // Имитация отправки данных на сервер
+            setTimeout(() => {
+                // Генерируем номер заказа
+                const orderNumber = 'ECO-' + Date.now().toString().slice(-6);
+                
+                // Сохраняем заказ в localStorage
+                saveOrderToLocalStorage(formData, orderNumber);
+                
+                // Очищаем корзину
+                localStorage.removeItem('cart');
+                
+                // Скрываем индикатор загрузки
+                document.getElementById('loading').style.display = 'none';
+                
+                // Показываем модальное окно успеха
+                document.getElementById('orderNumber').textContent = `№ ${orderNumber}`;
+                document.getElementById('successModal').style.display = 'flex';
+            }, 2000);
+        }
+
+        // Валидация формы
+        function validateForm() {
+            const requiredFields = [
+                'firstName', 'lastName', 'email', 'phone', 
+                'country', 'city', 'address'
+            ];
+            
+            let isValid = true;
+            let firstInvalidField = null;
+            
+            requiredFields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                if (!field.value.trim()) {
+                    isValid = false;
+                    if (!firstInvalidField) firstInvalidField = field;
+                    
+                    field.style.borderColor = '#ff6b6b';
+                    field.style.boxShadow = '0 0 0 3px rgba(255, 107, 107, 0.1)';
+                    
+                    field.addEventListener('input', function() {
+                        this.style.borderColor = '#ddd';
+                        this.style.boxShadow = 'none';
+                    }, { once: true });
+                }
+            });
+            
+            // Проверка email
+            const emailField = document.getElementById('email');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (emailField.value && !emailRegex.test(emailField.value)) {
+                isValid = false;
+                emailField.style.borderColor = '#ff6b6b';
+                emailField.style.boxShadow = '0 0 0 3px rgba(255, 107, 107, 0.1)';
+                alert('Пожалуйста, введите корректный email адрес');
+            }
+            
+            if (!isValid && firstInvalidField) {
+                firstInvalidField.focus();
+                alert('Пожалуйста, заполните все обязательные поля (отмечены *)');
+            }
+            
+            return isValid;
+        }
+
+        // Сохранение заказа в localStorage
+        function saveOrderToLocalStorage(formData, orderNumber) {
+            const orders = JSON.parse(localStorage.getItem('orders')) || [];
+            const order = {
+                id: orderNumber,
+                date: new Date().toISOString(),
+                status: 'pending',
+                ...formData
+            };
+            
+            orders.push(order);
+            localStorage.setItem('orders', JSON.stringify(orders));
+            
+            // Начисляем баллы лояльности (если пользователь авторизован)
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (currentUser) {
+                let loyaltyPoints = JSON.parse(localStorage.getItem('loyaltyPoints')) || {};
+                
+                if (!loyaltyPoints[currentUser.id]) {
+                    loyaltyPoints[currentUser.id] = {
+                        points: 0,
+                        history: []
+                    };
+                }
+                
+                // 1 балл за каждые 100 рублей
+                const pointsEarned = Math.floor(orderData.total / 100);
+                loyaltyPoints[currentUser.id].points += pointsEarned;
+                loyaltyPoints[currentUser.id].history.push({
+                    date: new Date().toISOString().split('T')[0],
+                    points: pointsEarned,
+                    description: `Бонусы за заказ №${orderNumber}`
+                });
+                
+                localStorage.setItem('loyaltyPoints', JSON.stringify(loyaltyPoints));
+            }
+        }
+
+        // Закрытие модального окна
+        function closeModal() {
+            document.getElementById('successModal').style.display = 'none';
+            window.location.href = 'index.html';
+        }
+
+        // Просмотр заказа (заглушка)
+        function viewOrder() {
+            alert('В будущем здесь будет страница просмотра заказа');
+            closeModal();
+        }
+
+        // Инициализация дат доставки
+        function initDeliveryDates() {
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(today.getDate() + 1);
+            orderData.deliveryDate = tomorrow.toISOString().split('T')[0];
+        }
+    </script>
+</body>
+</html>
